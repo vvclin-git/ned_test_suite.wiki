@@ -1,6 +1,6 @@
 A test suite for near-eye display evaluation.
 
-Main Components:
+Main Components & Capabilities:
 * Test Pattern Generator
   * Reticle
   * Circle Grid
