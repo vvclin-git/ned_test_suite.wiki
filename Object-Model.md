@@ -2,7 +2,7 @@
   * NetsFrame.py (Image Analysis Template Frame)
 
 # Widgets
-  # ChartParaTree.py
+  ##  ChartParaTree.py
   * EyeboxVolEval.py
   * ImgFileLoad.py
   * MeshPreviewBox.py
