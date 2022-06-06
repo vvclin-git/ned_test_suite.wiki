@@ -1,4 +1,4 @@
-* Frames
+# * Frames
   * NetsFrame.py (Image Analysis Template Frame)
 
 * Widgets
