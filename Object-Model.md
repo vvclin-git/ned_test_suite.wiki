@@ -1,7 +1,7 @@
-# * Frames
+# Frames
   * NetsFrame.py (Image Analysis Template Frame)
 
-* Widgets
+# Widgets
   * ChartParaTree.py
   * EyeboxVolEval.py
   * ImgFileLoad.py
@@ -14,6 +14,6 @@
   * ToggleBtn.py
   * ZoomCanvas.py
 
-* Analyzer & Test Pattern Generator
+# Analyzer & Test Pattern Generator
   * NED_Chart.py
   * NED_Analyzer.py
