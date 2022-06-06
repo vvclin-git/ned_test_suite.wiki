@@ -6,7 +6,7 @@
   **Usage Notes:**
 
   * `NetsFrame.raw_im`: image for processing and analysis
-  * `NetsFrame.preview_im`: image for preview in **ZoomCanvas** widget
+  * `NetsFrame.preview_im`: image for preview in **ZoomCanvas** widget, RGB format with 8 bit depth
   * `NetsFrame.Controller` provides the interlink between widgets and analyzer objects, so it should be initialized in the during the initialization.
   * Example of widget initialization:
    ```
@@ -22,8 +22,7 @@
    # Put initialized controller object into widget for the interlink between widgets
    self.preset_file_load.set_controller(self.controller)
    ```
-  * The pre-processing of the input image can be achieved by overriding `NetsFrame.load_img()`.
-
+  
 # Widgets
   ## ChartParaTree.py
   
@@ -38,7 +37,7 @@
   A simple image file loader widget
 
   **Usage Notes:**
-  * The image processing that executes after the image loading can be defined by `load_func` parameter.
+  * The instructions that execute after the image loading can be defined by `load_func` parameter.
   * Accepted image file formats: **png**, **jpg**, **bmp**
   * The image will be loaded using open CV's `imread` function with loading option of `cv2.IMREAD_UNCHANGED`
 
