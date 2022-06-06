@@ -1,4 +1,3 @@
-Main Components
 * Frames
   * NetsFrame.py (Image Analysis Template Frame)
 
