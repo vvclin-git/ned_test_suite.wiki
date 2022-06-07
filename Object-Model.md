@@ -1,5 +1,5 @@
 # Frames
-  ## NetsFrame.py (Image Analysis Template Frame)  
+  ## NetsFrame.py  
   ![image](https://user-images.githubusercontent.com/15643572/172108409-71af21e4-ce72-46e6-bcd1-5ea5309ed817.png)
   **NetsFrame** serves as a template for implementing GUI of common image analysis process. It consists of image input and result output widgets.
 
