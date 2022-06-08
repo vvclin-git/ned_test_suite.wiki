@@ -63,8 +63,14 @@
   Text output widget
 
   ## ParameterTab.py
-
   
+  ![image](https://user-images.githubusercontent.com/15643572/172582399-8eef8f0a-2c40-4f99-9482-e80db04dddda.png)
+
+  A table for parameter collection and entry
+
+  **Usage Notes:**
+  * For each table, the default values and corresponding data validations of the parameters are defined in a JSON file.
+
 
   ## PathBrowse.py
   ## PresetFileLoad.py
