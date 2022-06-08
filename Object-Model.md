@@ -1,3 +1,7 @@
+# Naming Conventions
+  * Variables with **_im** suffix are numpy array
+  * Variables with **_img** suffix are `PIL.Image` objects (for `ZoomCanvas`)
+
 # Frames
   ## NetsFrame.py  
   ![image](https://user-images.githubusercontent.com/15643572/172108409-71af21e4-ce72-46e6-bcd1-5ea5309ed817.png)
@@ -42,9 +46,26 @@
   * The image will be loaded using open CV's `imread` function with loading option of `cv2.IMREAD_UNCHANGED`
 
   ## MeshPreviewBox.py
-  ## MeshProcessBox.py
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172569305-76211e1e-811a-4c24-9341-1ad1c7249f2b.png)
+
+  A viewer for the visualization of 2D numpy mesh, the preview image is formatted as RGB 8 bit
+
+  ## MeshProcessBox.py  
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172575904-b82a9e87-4f52-4138-80cc-1f95721bbb56.png)
+
+  A widget for finding mesh value contour
+  
   ## MsgBox.py
+  ![image](https://user-images.githubusercontent.com/15643572/172581504-f728b4ac-3b45-4bc5-9e23-fc53058abbe9.png)
+
+  Text output widget
+
   ## ParameterTab.py
+
+  
+
   ## PathBrowse.py
   ## PresetFileLoad.py
   ## ToggleBtn.py
