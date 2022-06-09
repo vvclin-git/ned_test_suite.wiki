@@ -28,40 +28,6 @@
    ```
   
 # Widgets
-  ## ChartParaTree.py
-  
-  ![image](https://user-images.githubusercontent.com/15643572/172126320-cf2f74c8-027d-44bd-9e52-15ecb3bcd92a.png)
-
-  Customized tree view widget for parameter and output handling in test pattern generator component.
-
-  **Usage Notes:**
-  * The content and data validation are defined by the same JSON file format as **ParameterTab**
-
-  ## ImgFileLoad.py
-  A simple image file loader widget
-
-  **Usage Notes:**
-  * The instructions that execute after the image loading can be defined by `load_func` parameter.
-  * Accepted image file formats: **png**, **jpg**, **bmp**
-  * The image will be loaded using open CV's `imread` function with loading option of `cv2.IMREAD_UNCHANGED`
-
-  ## MeshPreviewBox.py
-  
-  ![image](https://user-images.githubusercontent.com/15643572/172569305-76211e1e-811a-4c24-9341-1ad1c7249f2b.png)
-
-  A viewer for the visualization of 2D numpy mesh, the preview image is formatted as RGB 8 bit
-
-  ## MeshProcessBox.py  
-  
-  ![image](https://user-images.githubusercontent.com/15643572/172575904-b82a9e87-4f52-4138-80cc-1f95721bbb56.png)
-
-  A widget for finding mesh value contour
-  
-  ## MsgBox.py
-  ![image](https://user-images.githubusercontent.com/15643572/172581504-f728b4ac-3b45-4bc5-9e23-fc53058abbe9.png)
-
-  Text output widget
-
   ## ParameterTab.py
   
   ![image](https://user-images.githubusercontent.com/15643572/172582399-8eef8f0a-2c40-4f99-9482-e80db04dddda.png)
@@ -115,6 +81,32 @@
         }
   }
   ```
+  ## ChartParaTree.py
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172126320-cf2f74c8-027d-44bd-9e52-15ecb3bcd92a.png)
+
+  Customized tree view widget for parameter and output handling in test pattern generator component.
+
+  **Usage Notes:**
+  * The content and data validation are defined by the same JSON file format as **ParameterTab**
+
+  ## ZoomCanvas.py
+
+  A slightly modified version of [zoom_advanced2](https://github.com/foobar167/junkyard/blob/master/zoom_advanced2.py) (with auto-center)  
+
+  ## ImgFileLoad.py
+
+  A simple image file loader widget
+
+  **Usage Notes:**
+  * The instructions that execute after the image loading can be defined by `load_func` parameter.
+  * Accepted image file formats: **png**, **jpg**, **bmp**
+  * The image will be loaded using open CV's `imread` function with loading option of `cv2.IMREAD_UNCHANGED`
+
+  ## MsgBox.py
+  ![image](https://user-images.githubusercontent.com/15643572/172581504-f728b4ac-3b45-4bc5-9e23-fc53058abbe9.png)
+
+  Text output widget
   
   ## PathBrowse.py
   
@@ -142,9 +134,18 @@
 
   A customized button widget servers as a toggle-able switch.
 
-  ## ZoomCanvas.py
+  ## MeshPreviewBox.py
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172569305-76211e1e-811a-4c24-9341-1ad1c7249f2b.png)
 
-  A slightly modified version of [zoom_advanced2](https://github.com/foobar167/junkyard/blob/master/zoom_advanced2.py) (with auto-center)  
+  A viewer for the visualization of 2D numpy mesh, the preview image is formatted as RGB 8 bit
+
+  ## MeshProcessBox.py  
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172575904-b82a9e87-4f52-4138-80cc-1f95721bbb56.png)
+
+  A widget for finding mesh value contour
+    
 
 # Analyzer & Test Pattern Generator
   ## NED_Chart.py
