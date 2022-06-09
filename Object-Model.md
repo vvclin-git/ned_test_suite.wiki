@@ -69,13 +69,82 @@
   A table for parameter collection and entry
 
   **Usage Notes:**
-  * For each table, the default values and corresponding data validations of the parameters are defined in a JSON file.
+  * For each table, the default values and data validations of the parameters are defined in by a dictionary with format like this:
+  ```
+  {'Parameter 1': {'value':'10x10', 'type':'value', 'regex':"r'^\\d+x\\d+$'", 'parser':"(int(val.split('x')[0]), int(val.split('x')[1]))", 'options':None},
+   'Parameter 2': {'value':'5.5x5.5', 'type':'value', 'regex':"r'^\\d+.\\d+x\\d+.\\d+$'", 'parser':"(float(val.split('x')[0]), float(val.split('x')[1]))", 'options':None},
+   'Parameter 3': {'value':'cv2.FILLED', 'type':'list', 'regex':"r'^cv2?[.]'", 'parser':'eval(val)', 'options':('cv2.FILLED', 'cv2.LINE_4', 'cv2.LINE_8', 'cv2.LINE_AA')},
+   'Parameter 4': {'value':'e', 'type':'list', 'regex':None, 'parser':None, 'options':('e', 'f', 'g')},
+   'Parameter 5': {'value':0.001, 'type':'value','regex':"r'^[-]*\d+[.]\d+$'", 'parser':'float(val)', 'options':None},
+   'Parameter 6': {'value':1, 'type':'value','regex':"r'^[1-9]\d*$'", 'parser':'int(val)', 'options':None},
+   'Parameter 7': {'value':-1, 'type':'value','regex':"r'^[-]*[1-9]\d*$'", 'parser':'int(val)', 'options':None}}
+  ```
 
+  * In most use cases in the project, the dictionary is stored as JSON with format looks like this:
 
+  ```
+  {
+    "pupil_mesh_paras": {
+        "Blur Kernel Size": {
+            "value": 1,
+            "type": "value",
+            "regex":"r'^(0$|[1-9]\\d*$)'",
+            "parser":"int(val)",
+            "options": null
+        },
+        "Threshold Value": {
+            "value": 0.0,
+            "type": "value",
+            "regex":"r'^([-]?(0|[1-9]\\d*)[.]\\d+)$'",
+            "parser":"float(val)",
+            "options": null
+        },
+        "Max Threshold Value": {
+            "value": 65535.0,
+            "type": "value",
+            "regex":"r'^([-]?(0|[1-9]\\d*)[.]\\d+)$'",
+            "parser":"float(val)",
+            "options": null
+        },
+        "Contour Approx Epsilon": {
+            "value": 0.0015,
+            "type": "value",
+            "regex":"r'^((0|[1-9]\\d*)[.]\\d+)$'",
+            "parser":"float(val)",
+            "options": null
+        }
+  }
+  ```
+  
   ## PathBrowse.py
-  ## PresetFileLoad.py
-  ## ToggleBtn.py
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172746592-c6b64a2d-9251-4983-bbdf-002bf352173f.png)
+
+  Path selection widget
+
+  ## PresetFileLoad.py  
+  
+  ![image](https://user-images.githubusercontent.com/15643572/172746714-b583a652-9cec-4bf2-9478-e15440f991b8.png)
+  
+  The widget that can read the preset file and load it into the linked **ParameterTab** and **ChartParaTree** widgets.
+
+  **Usage Notes:**
+  * The widget needs initialization by linking the tabs: 
+  ```
+   # ParameterTab Initialization
+   linked_tabs = {'grid_extract_paras':self.grid_extract_settings, 'grid_sort_paras':self.grid_sort_settings}
+   self.preset_file_load.init_linked_tabs(linked_tabs)
+   self.preset_file_load.preset_path.set(PRESET_PATH)
+   self.preset_file_load.load_preset()
+  ```
+
+  ## ToggleBtn.py  
+
+  A customized button widget servers as a toggle-able switch.
+
   ## ZoomCanvas.py
+
+  A slightly modified version of [zoom_advanced2](https://github.com/foobar167/junkyard/blob/master/zoom_advanced2.py) (with auto-center)  
 
 # Analyzer & Test Pattern Generator
   ## NED_Chart.py
