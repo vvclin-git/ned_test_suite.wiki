@@ -1,6 +1,42 @@
-# Naming Conventions
+# Data Types
   * Variables with **_im** suffix are numpy array
   * Variables with **_img** suffix are `PIL.Image` objects (for `ZoomCanvas`)
+  ## Classes
+  ### Coords
+
+  Coordinate object with handy helper functions
+
+  `Coords(coords as ndarray)` Constructor, where coords is a numpy array storing a 2D coordinate list (Nx2, N=Number of Coordinates)
+
+  `Coords.normalize()` Normalize the coordinate using the distance of the closest points as unit length
+
+  `Coords.get_dim()` Return dimension along X and Y directions
+
+  `Coords.get_pt_dist(pt as ndarray)` Return a distance list for a given point **pt**
+
+  `Coords.get_centroid()` Return centroid coordinate of the coordinate list
+
+  `Coords.shift_coords(shift as ndarray)` Shift all coordinates
+
+  `Coords.get_neighbors(pt, coords, max_ratio)` Return the coordinates of the closest points for given pt and search radius
+
+  `Coords.scale_coords(scale as ndarray)` Scale all coordinates, and the scale factor along both directions can be different.
+
+  `Coords.restore_coords()` Restore the original coordinate list
+
+  ### Grid
+
+  Grid object that converts a coords into an ordered (indexed) one
+
+  `Grid(coords, grid_dim)` Constructor, where the **grid_dim** defines the shape (row and column number) of the grid
+
+  `Grid.sort(self, dist_angle, max_ratio)` Sort the coordinate so that it can be ordered
+
+  `Grid.get_center_dim()` Return the grid pitch in both directions at the grid center
+
+  `Grid.center_grid(std_grid as Grid)` Shift the grid so that it has the same center coordinate as **std_grid**
+
+  `Grid.get_center_pt()` Return center coordinate of the grid    
 
 # Frames
   ## NetsFrame.py  
@@ -149,4 +185,37 @@
 
 # Analyzer & Test Pattern Generator
   ## NED_Chart.py
+
+  Test pattern generators
+  
+  ### Pattern Generation Functions
+
+  * `gen_reticle(chart_res, color, cross_size, marker_size, thickness)` 
+
+Generates reticle for camera / display alignment
+  * `gen_circle_grid(chart_res, grid_dim, marker_size, padding)` 
+
+Generates circle grid for distortion analysis / correction
+  * `gen_grille(chart_res, width, orient)` 
+
+Generates grille contrast pattern for image quality evaluation
+  * `gen_checkerboard(chart_res, grid_dim, begin_with, padding)` 
+
+Generates checkerboard pattern for contrast / distortion analysis
+  * `gen_se_MTF(chart_res, grid_dim, edge_angle, pattern_size, padding, line_type)` 
+
+Generate slanted edge MTF pattern for MTF analysis
+
+  **Usage Notes**
+  * All pattern generation functions use numpy array as output data type  
+
   ## NED_Analyzer.py
+
+  Image analysis library
+
+  ### Image Analysis Objects
+
+  * **Distortion_Eval** Distortion analysis with standard grid generator function
+  * **Grille_Eval** Grille analysis
+  * **SMTF_Eval** Slanted edge MTF analysis
+  * **Draper_Eval** Eyebox evaluation using Draper's method
